@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calculator">
+    <header class="calculator__header">
+        <h1>CALCULATOR</h1>
+    </header>
+
+    <div class="display" id="display">
+        <div class="display__history" id="history"></div>
+        <div class="display__current" id="current">0</div>
+    </div>
+
+    <div class="buttons">
+        <button class="btn action" onclick="clearAll()">C</button>
+        <button class="btn action" onclick="appendValue('/')">/</button>
+        <button class="btn action" onclick="appendValue('*')">×</button>
+        <button class="btn action" onclick="appendValue('%')">%</button>
+
+        <button class="btn" onclick="appendValue('7')">7</button>
+        <button class="btn" onclick="appendValue('8')">8</button>
+        <button class="btn" onclick="appendValue('9')">9</button>
+        <button class="btn operator" onclick="appendValue('-')">−</button>
+
+        <button class="btn" onclick="appendValue('4')">4</button>
+        <button class="btn" onclick="appendValue('5')">5</button>
+        <button class="btn" onclick="appendValue('6')">6</button>
+        <button class="btn operator" onclick="appendValue('+')">+</button>
+
+        <button class="btn" onclick="appendValue('1')">1</button>
+        <button class="btn" onclick="appendValue('2')">2</button>
+        <button class="btn" onclick="appendValue('3')">3</button>
+        <button class="btn equals" onclick="calculate()">=</button>
+
+        <button class="btn zero" onclick="appendValue('0')">0</button>
+        <button class="btn" onclick="appendValue('.')">.</button>
+    </div>
+</div>
+
+<script>
+const historyEl = document.getElementById('history');
+const currentEl = document.getElementById('current');
+
+function setCurrent(value) {
+    currentEl.textContent = value || '0';
+}
+
+function setHistory(value) {
+    historyEl.textContent = value || '';
+}
+
+function clearAll() {
+    setHistory('');
+    setCurrent('0');
+}
+
+function appendValue(value) {
+    const current = currentEl.textContent;
+
+    if (current === '0' && /[0-9]/.test(value)) {
+        setCurrent(value);
+        return;
+    }
+
+    // Avoid consecutive operators
+    if (/[^0-9.]/.test(value) && /[^0-9.]$/.test(current)) {
+        setCurrent(current.slice(0, -1) + value);
+        return;
+    }
+
+    setCurrent(current + value);
+}
+
+function calculate() {
+    const expression = currentEl.textContent;
+    if (!expression) return;
+
+    try {
+        // eslint-disable-next-line no-eval
+        const result = eval(expression);
+        setHistory(expression);
+        setCurrent(String(result));
+    } catch {
+        setHistory('Invalid expression');
+        setCurrent('0');
+    }
+}
+
+clearAll();
+</script>
+
+</body>
+</html>
